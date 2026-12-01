@@ -1,0 +1,30 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Visual Studio and JetBrains Rider local files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
