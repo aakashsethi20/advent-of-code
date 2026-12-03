@@ -14,10 +14,13 @@ public class ContainerProduct
             
             if (idToCount.Value > i)
             {
+                topThree[2] = topThree[1];
+                topThree[1] = topThree[0];
                 topThree[0] = new Tuple<int, int>(idToCount.Value, idToCount.Key);
             }
             else if (idToCount.Value > j)
             {
+                topThree[2] = topThree[1];
                 topThree[1] = new Tuple<int, int>(idToCount.Value, idToCount.Key);
             }
             else if (idToCount.Value > k)
