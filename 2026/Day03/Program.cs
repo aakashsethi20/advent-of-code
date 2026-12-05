@@ -57,7 +57,7 @@ for (var i=0; i<forestGrid.Length-1; i++)
 
 sw.Stop();
 
-Console.WriteLine($"Problem 01: Total squares found: {totalSquares} and it took {sw.ElapsedTicks}");
+Console.WriteLine($"Problem 01: Total squares found: {totalSquares} and it took {sw.Elapsed.TotalMilliseconds} ms");
 
 var rotatedSquares = 0;
 
@@ -104,4 +104,4 @@ for (var i=0; i<forestGrid.Length-1; i++)
 }
 sw.Stop();
 
-Console.WriteLine($"Problem 02: Total squares found: {rotatedSquares} and it took {sw.ElapsedTicks} ticks.");
+Console.WriteLine($"Problem 02: Total squares found: {rotatedSquares} and it took {sw.Elapsed.TotalMilliseconds} ms.");
