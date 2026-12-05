@@ -59,8 +59,9 @@ sw.Stop();
 
 Console.WriteLine($"Problem 01: Total squares found: {totalSquares} and it took {sw.ElapsedTicks}");
 
-var normalSquares = 0;
 var rotatedSquares = 0;
+
+sw.Restart();
 for (var i=0; i<forestGrid.Length-1; i++)
 {
     for (var j=0; j<forestGrid.Length-1; j++)
@@ -71,26 +72,8 @@ for (var i=0; i<forestGrid.Length-1; i++)
             continue;
         }
 
-        for (var k=j+1; k<forestGrid.Length; k++)
-        {
-            if (!forestGrid[i][k])
-            {
-                continue;
-            }
-
-            var squareWidth = k - j;
-            var bottomLineRow = i + squareWidth;
-
-            if (bottomLineRow < forestGrid.Length
-                && forestGrid[bottomLineRow][j]
-                && forestGrid[bottomLineRow][k])
-            {
-                normalSquares++;
-            }
-        }
-
-        // Rotated squares would start under and to the right
-        for (var under=i+1; under<forestGrid.Length; under++)
+        // Taking current tree as top left
+        for (var under=i; under<forestGrid.Length; under++)
         {
             for (var right=j+1; right<forestGrid.Length; right++)
             {
@@ -119,5 +102,6 @@ for (var i=0; i<forestGrid.Length-1; i++)
         }
     }
 }
+sw.Stop();
 
-Console.WriteLine($"Problem 02: Total squares found: {normalSquares + rotatedSquares}");
+Console.WriteLine($"Problem 02: Total squares found: {rotatedSquares} and it took {sw.ElapsedTicks} ticks.");
