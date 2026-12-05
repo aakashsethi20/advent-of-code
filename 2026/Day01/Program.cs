@@ -7,9 +7,9 @@ if (!File.Exists(inputFilePath))
     Console.WriteLine($"Input file not found: {inputFilePath}");
     return;
 }
+var lines = File.ReadAllLines(inputFilePath);
 
 var containerIdCountMap = new Dictionary<int, int>();
-var lines = File.ReadAllLines(inputFilePath);
 foreach (var line in lines)
 {
     var _ = int.TryParse(line, out var containerId);
