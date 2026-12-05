@@ -1,7 +1,4 @@
 ﻿// Read the input file
-using System.Diagnostics;
-using System.Security.AccessControl;
-
 var inputFilePath = Path.Combine(AppContext.BaseDirectory, "input/problem01-input.txt");
 if (!File.Exists(inputFilePath))
 {
