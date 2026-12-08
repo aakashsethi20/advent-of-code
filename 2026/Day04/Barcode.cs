@@ -2,10 +2,38 @@ namespace Day04;
 
 public static class Barcode
 {
-    public static ReadOnlySpan<char> GetSmallestSubstring(ReadOnlySpan<char> line)
+    public static int ProcessLine(ReadOnlySpan<char> line)
     {
-        var indexOfFirstQ = line.IndexOf('?');
+        var indexOfFirstLetter = line.IndexOfAnyExcept('?');
+        if (indexOfFirstLetter < 0)
+        {
+            // Only 1 instruction needed
+            return 1;
+        }
 
-        return indexOfFirstQ < 0 ? line : line[indexOfFirstQ..];
+        var firstLetter = line[indexOfFirstLetter];
+        if (indexOfFirstLetter + 1 >= line.Length)
+        {
+            // Only 1 instruction needed
+            return 1;
+        }
+
+        // Find same letter or next '?'
+        var endIndexToCheck = line[(indexOfFirstLetter + 1)..].IndexOfAny(firstLetter, '?');
+
+        if (endIndexToCheck == -1)
+        {
+            return line.Slice(indexOfFirstLetter).Length;
+        }
+
+
+
+        return int.MaxValue;
+    }
+
+    // Change it to span later
+    private static string GetSmallestSubstring(string subString, string line)
+    {
+        
     }
 }

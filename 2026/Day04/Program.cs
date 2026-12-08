@@ -14,5 +14,5 @@ var lines = File.ReadLinesAsync(inputFilePath);
 await foreach (var line in lines)
 {
     var lineSpan = line.AsSpan();
-    Console.WriteLine($"{Barcode.GetSmallestSubstring(lineSpan)}");
+    Console.WriteLine($"{Barcode.ProcessLine(lineSpan)}");
 }
